@@ -1,0 +1,230 @@
+{
+  "intro": {
+    "rooms": 119208,
+    "cancel_rate": 0.3707637071337494,
+    "cancelled_value_eur": 16721837.120000001,
+    "cancelled_value_share": 0.39153129967040534,
+    "aug_2015": 0.23334695545566,
+    "aug_2017": 0.367351598173516
+  },
+  "blocks": {
+    "copies": 31980,
+    "copy_share": 0.26827058586672037,
+    "nonrefund_rows": 14586.0,
+    "nonrefund_decisions": 1037.0,
+    "largest_block": 180.0,
+    "cancel_20plus": 0.8666666666666667,
+    "cancel_single": 0.26257477835253645
+  },
+  "validation_comparison": {
+    "Random Forest": {
+      "val_auc": 0.7766025381280254,
+      "ci_low": 0.7668927113460822,
+      "ci_high": 0.7856979044660629
+    },
+    "HistGradientBoosting": {
+      "val_auc": 0.7997336873836124,
+      "ci_low": 0.7912463552181676,
+      "ci_high": 0.8081863855738922
+    },
+    "Logistic Regression": {
+      "val_auc": 0.8117690331895728,
+      "ci_low": 0.8013481374109277,
+      "ci_high": 0.8211411192174547
+    },
+    "CatBoost": {
+      "val_auc": 0.8355543512027771,
+      "ci_low": 0.8276566751659117,
+      "ci_high": 0.8431548723528202
+    }
+  },
+  "tuning": {
+    "grid": {
+      "depth4_lr0.02": 0.8469830400115258,
+      "depth4_lr0.05": 0.8445994864660532,
+      "depth4_lr0.1": 0.8481757042476683,
+      "depth6_lr0.02": 0.8449802732036615,
+      "depth6_lr0.05": 0.845745374887054,
+      "depth6_lr0.1": 0.8430869457855965,
+      "depth8_lr0.02": 0.840563064794699,
+      "depth8_lr0.05": 0.8398756053366249,
+      "depth8_lr0.1": 0.838450404042608
+    },
+    "best": {
+      "depth": 4,
+      "lr": 0.02
+    },
+    "early_stop_trees": 436,
+    "val_auc": 0.8469830400115258
+  },
+  "learning_curve": {
+    "smallest_n": 4492,
+    "smallest_val_auc": 0.8442400998622888,
+    "full_val_auc": 0.8452264036034651,
+    "mean_gap": 0.058447981755019085
+  },
+  "shap_top": {
+    "country": 0.6731859228393994,
+    "agent": 0.6285547934710703,
+    "total_of_special_requests": 0.5461272223068402,
+    "lead_time": 0.38282348027577,
+    "market_segment": 0.24357361625983762,
+    "customer_type": 0.23272457064449797,
+    "previous_cancellations": 0.09130715772730831,
+    "previous_bookings_not_canceled": 0.06519838490368367,
+    "deposit_type": 0.06349192690975476,
+    "block_size": 0.06108730555284545
+  },
+  "test": {
+    "models": {
+      "CatBoost": {
+        "auc": 0.8370864005529128,
+        "pr_auc": 0.6880792473739317
+      },
+      "HistGradientBoosting": {
+        "auc": 0.8274828373638762,
+        "pr_auc": 0.6805979372489808
+      },
+      "Logistic Regression": {
+        "auc": 0.80856925922764,
+        "pr_auc": 0.6516288713165892
+      },
+      "Random Forest": {
+        "auc": 0.7997899860659394,
+        "pr_auc": 0.6436065911924785
+      }
+    },
+    "catboost_ci": [
+      0.8325856855782454,
+      0.8417016621348928
+    ],
+    "base_rate": 0.3194865958523015,
+    "per_room_auc": 0.8837788746244674,
+    "n_test": 31632
+  },
+  "leakage_waterfall": {
+    "Naive model (all columns)": 1.0,
+    "\u2212 reservation status": 0.9547814106161394,
+    "\u2212 check-in-time fields": 0.9216251432292629,
+    "\u2212 duplicate rows": 0.880510171606828,
+    "Train on past, test on 2017": 0.8370864005529128
+  },
+  "ablation": {
+    "all 27 features": 0.8370864005529128,
+    "without country": 0.7906670340566708,
+    "without agent": 0.8025496125902376,
+    "without country & agent": 0.7734973510097068
+  },
+  "threshold": {
+    "threshold": 0.29,
+    "flagged_share": 0.31597749114820434,
+    "precision": 0.6498249124562281,
+    "recall": 0.6426875123688898,
+    "confusion": [
+      [
+        6495,
+        3611
+      ],
+      [
+        3500,
+        18026
+      ]
+    ],
+    "rooms_flagged": 16026.0,
+    "rooms_flag_precision": 0.7378010732559591,
+    "value_spotted_eur": 5314638.67,
+    "value_spotted_share": 0.7357347386716107
+  },
+  "segments": {
+    "Offline TA/TO": {
+      "n": 3679,
+      "cancel": 0.17368850231041044,
+      "auc": 0.9624145457540565
+    },
+    "Groups": {
+      "n": 1548,
+      "cancel": 0.2835917312661499,
+      "auc": 0.9615262164399375
+    },
+    "Corporate": {
+      "n": 1233,
+      "cancel": 0.1386861313868613,
+      "auc": 0.858622151738417
+    },
+    "Online TA": {
+      "n": 20545,
+      "cancel": 0.39673886590411295,
+      "auc": 0.7818931257713181
+    },
+    "Direct": {
+      "n": 4325,
+      "cancel": 0.15190751445086706,
+      "auc": 0.7054290345229381
+    },
+    "Resort Hotel": {
+      "n": 11568,
+      "cancel": 0.28302213001383125,
+      "auc": 0.8619391898729629
+    },
+    "City Hotel": {
+      "n": 20064,
+      "cancel": 0.3405103668261563,
+      "auc": 0.8295813939010248
+    }
+  },
+  "calibration": {
+    "mean_pred": 0.25309987186548605,
+    "actual": 0.3194865958523015,
+    "monthly": {
+      "1": {
+        "p": 0.2144,
+        "y": 0.2595
+      },
+      "2": {
+        "p": 0.2167,
+        "y": 0.2698
+      },
+      "3": {
+        "p": 0.2329,
+        "y": 0.2575
+      },
+      "4": {
+        "p": 0.2667,
+        "y": 0.337
+      },
+      "5": {
+        "p": 0.2438,
+        "y": 0.3287
+      },
+      "6": {
+        "p": 0.2655,
+        "y": 0.34
+      },
+      "7": {
+        "p": 0.2776,
+        "y": 0.3524
+      },
+      "8": {
+        "p": 0.2818,
+        "y": 0.3674
+      }
+    }
+  },
+  "storytelling": {
+    "top3_agent_share": 0.5435766324268066,
+    "median_days_before_cancel": 54.0,
+    "final_week_share": 0.1294854970813159,
+    "mann_whitney": {
+      "City Hotel": {
+        "median_cancelled": 115.0,
+        "median_stayed": 50.0,
+        "p": 0.0
+      },
+      "Resort Hotel": {
+        "median_cancelled": 109.0,
+        "median_stayed": 38.0,
+        "p": 0.0
+      }
+    }
+  }
+}

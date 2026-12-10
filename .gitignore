@@ -1,0 +1,12 @@
+# data is downloaded from Kaggle, not committed
+data/*
+!data/README.md
+# large / regenerated artefacts
+results/final_model.cbm
+results/test_predictions.csv
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
